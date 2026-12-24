@@ -49,5 +49,16 @@ function checkResult() {
   statusText.textContent = `Player ${currentPlayer}'s turn`;
 }
 
+function restartGame() {
+  board = ['', '', '', '', '', '', '', '', ''];
+  isGameActive = true;
+  currentPlayer = 'X';
+  statusText.textContent = "Player X's turn";
+  cells.forEach(cell => {
+    cell.textContent = '';
+    cell.classList.remove('X', 'O');
+  });
+}
+
 cells.forEach(cell => cell.addEventListener('click', handleCellClick));
 
