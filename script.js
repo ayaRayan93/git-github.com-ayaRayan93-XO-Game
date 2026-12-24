@@ -4,6 +4,7 @@ const statusText = document.getElementById('status');
 let board = ['', '', '', '', '', '', '', '', ''];
 let currentPlayer = 'X';
 let isGameActive = true;
+const winConditions = [[3, 4, 5], [6, 7, 8], [1, 4, 7], [2, 5, 8],  [2, 4, 6] ];         // Diagonals
 
 
 
@@ -17,6 +18,33 @@ function handleCellClick(e) {
   board[index] = currentPlayer;
   cell.textContent = currentPlayer;
   cell.classList.add(currentPlayer.toLowerCase());
+}
+
+function checkResult() {
+  let roundWon = false;
+
+  for (let i = 0; i < winConditions.length; i++) {
+    const [a, b, c] = winConditions[i];
+    if (board[a] == board[b] && board[b] == board[c]&& board[c]!='') {
+      roundWon = true;
+      break;
+    }
+  }
+
+  if (roundWon) {
+    statusText.textContent = `Player ${currentPlayer} Wins!`;
+    isGameActive = false;
+    return;
+  }
+
+  if (!board.includes('')) {
+    statusText.textContent = "It's a Draw!";
+    isGameActive = false;
+    return;
+  }
+
+  currentPlayer = currentPlayer == 'X' ? 'O' : 'X';
+  statusText.textContent = `Player ${currentPlayer}'s turn`;
 }
 
 cells.forEach(cell => cell.addEventListener('click', handleCellClick));
