@@ -5,3 +5,20 @@ let board = ['', '', '', '', '', '', '', '', ''];
 let currentPlayer = 'X';
 let isGameActive = true;
 
+
+
+function handleCellClick(e) {
+  const cell = e.target;
+  const index = cell.getAttribute('data-index');
+
+  if (board[index] !== '' || !isGameActive) return;
+
+  board[index] = currentPlayer;
+  cell.textContent = currentPlayer;
+  cell.classList.add(currentPlayer.toLowerCase());
+
+
+}
+
+cells.forEach(cell => cell.addEventListener('click', handleCellClick));
+
