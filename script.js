@@ -31,7 +31,17 @@ function checkResult() {
     }
   }
 
-  
+  if (roundWon) {
+    statusText.textContent = `Player ${currentPlayer} Wins!`;
+    isGameActive = false;
+    return;
+  }
+
+  if (!board.includes('')) {
+    statusText.textContent = "It's a Draw!";
+    isGameActive = false;
+    return;
+  }
 
   currentPlayer = currentPlayer == 'X' ? 'O' : 'X';
   statusText.textContent = `Player ${currentPlayer}'s turn`;
