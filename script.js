@@ -20,7 +20,22 @@ function handleCellClick(e) {
   cell.classList.add(currentPlayer.toLowerCase());
 }
 
+function checkResult() {
+  let roundWon = false;
 
+  for (let i = 0; i < winConditions.length; i++) {
+    const [a, b, c] = winConditions[i];
+    if (board[a] == board[b] && board[b] == board[c]&& board[c]!='') {
+      roundWon = true;
+      break;
+    }
+  }
+
+  
+
+  currentPlayer = currentPlayer == 'X' ? 'O' : 'X';
+  statusText.textContent = `Player ${currentPlayer}'s turn`;
+}
 
 cells.forEach(cell => cell.addEventListener('click', handleCellClick));
 
