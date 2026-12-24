@@ -1,6 +1,8 @@
 const cells = document.querySelectorAll('.cell');
 const statusText = document.getElementById('status');
 
+const restartBtn = document.getElementById('restartBtn');
+
 let board = ['', '', '', '', '', '', '', '', ''];
 let currentPlayer = 'X';
 let isGameActive = true;
@@ -18,6 +20,8 @@ function handleCellClick(e) {
   board[index] = currentPlayer;
   cell.textContent = currentPlayer;
   cell.classList.add(currentPlayer.toLowerCase());
+
+  checkResult();
 }
 
 function checkResult() {
@@ -47,5 +51,17 @@ function checkResult() {
   statusText.textContent = `Player ${currentPlayer}'s turn`;
 }
 
+function restartGame() {
+  board = ['', '', '', '', '', '', '', '', ''];
+  isGameActive = true;
+  currentPlayer = 'X';
+  statusText.textContent = "Player X's turn";
+  cells.forEach(cell => {
+    cell.textContent = '';
+    cell.classList.remove('X', 'O');
+  });
+}
+
 cells.forEach(cell => cell.addEventListener('click', handleCellClick));
+restartBtn.addEventListener('click', restartGame);
 
