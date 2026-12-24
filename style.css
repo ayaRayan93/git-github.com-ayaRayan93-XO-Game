@@ -47,11 +47,11 @@ h1 {
 }
 
 .cell.x {
-  color: #e74c3c;
+  color: #b33a2d;
 }
 
 .cell.o {
-  color: #3498db;
+  color: #2771a1;
 }
 
 button {
@@ -59,12 +59,12 @@ button {
   padding: 10px 20px;
   font-size: 1rem;
   cursor: pointer;
-  background-color: #333;
+  background-color: #272525;
   color: #fff;
   border: none;
   border-radius: 5px;
 }
 
 button:hover {
-  background-color: #555;
+  background-color: #302f2f;
 }
